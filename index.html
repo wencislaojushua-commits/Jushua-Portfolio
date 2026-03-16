@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jushua D. Wencislao | Elite IT Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #030303;
+            --surface: #0f0f11;
+            --accent: #3b82f6;
+            --text: #ffffff;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --floating-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            --card-hover-bg: #161618;
+            --font-head: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        /* --- THEME FEATURE --- */
+        body.light-mode {
+            --bg: #f0f2f5;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --text-dim: #64748b;
+            --border: rgba(0, 0, 0, 0.1);
+            --floating-shadow: 0 20px 60px rgba(0,0,0,0.05);
+            --card-hover-bg: #f8fafc;
+        }
+
+        body.light-mode .project-card, 
+        body.light-mode .cert-card, 
+        body.light-mode .calc-box,
+        body.light-mode .profile-stage,
+        body.light-mode .edu-item { background: #f8fafc !important; }
+
+        body.light-mode .k { background: #e2e8f0; color: #000; }
+        body.light-mode input, body.light-mode textarea { background: #fff !important; color: #000 !important; }
+        body.light-mode footer { background: #ffffff; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: var(--font-body); 
+            line-height: 1.6;
+            padding: 40px 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* --- SCROLL UP BUTTON --- */
+        #scroll-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            border: none;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        #scroll-btn:hover { transform: translateY(-5px); }
+
+        .floating-shell {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            box-shadow: var(--floating-shadow);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .float-card {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        box-shadow 0.4s ease, 
+                        border-color 0.3s ease;
+            will-change: transform;
+        }
+
+        .float-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.1);
+            border-color: var(--accent);
+            background: var(--card-hover-bg);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 50px; }
+        
+        nav {
+            position: sticky; top: 0; width: 100%; height: 90px;
+            background: rgba(15, 15, 17, 0.85); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); z-index: 1000;
+            display: flex; align-items: center;
+        }
+        body.light-mode nav { background: rgba(255, 255, 255, 0.85); }
+
+        .nav-inner { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+        .logo-link { text-decoration: none; color: inherit; font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px; }
+
+        .nav-links { display: flex; gap: 35px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dim); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        section { padding: 120px 0; border-bottom: 1px solid var(--border); }
+        .section-tag { font-family: var(--font-mono); color: var(--accent); font-size: 0.8rem; margin-bottom: 20px; display: block; }
+        .section-title { font-family: var(--font-head); font-size: 3.5rem; font-weight: 800; margin-bottom: 60px; letter-spacing: -2px; }
+
+        .hero-grid { display: grid; grid-template-columns: 1fr 450px; gap: 100px; align-items: center; }
+        .hero-text h1 { font-size: 5.5rem; line-height: 0.95; margin-bottom: 30px; font-family: var(--font-head); font-weight: 800; }
+        .hero-text p { font-size: 1.1rem; color: var(--text-dim); max-width: 550px; margin-bottom: 40px; }
+
+        .profile-stage {
+            width: 100%; aspect-ratio: 1/1; background: #000;
+            border: 1px solid var(--border); border-radius: 40px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; overflow: hidden; position: relative;
+        }
+        .profile-stage img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .empty-icon { text-align: center; color: var(--text-dim); }
+        .empty-icon i { font-size: 3.5rem; margin-bottom: 15px; display: block; }
+        
+        #p-img[src]:not([src=""]) { display: block; }
+        #p-img[src]:not([src=""]) + .empty-icon { display: none; }
+
+        .edu-ledger { display: flex; flex-direction: column; gap: 40px; }
+        .edu-item { display: grid; grid-template-columns: 200px 1fr; border-left: 2px solid var(--border); padding: 25px 40px; border-radius: 0 20px 20px 0; }
+        .year { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+        .inst h3 { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 5px; }
+        .inst p { color: var(--text-dim); font-size: 0.9rem; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .project-card { background: #141416; padding: 50px; border-radius: 30px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+        
+        .calc-box { background: #000; padding: 30px; border-radius: 20px; border: 1px solid var(--border); margin-top: 30px; }
+        #calc-view { width: 100%; background: none; border: none; color: #fff; text-align: right; font-size: 2.5rem; font-family: var(--font-head); margin-bottom: 20px; }
+        .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .k { padding: 20px; border-radius: 12px; border: none; background: #1a1a1c; color: #fff; cursor: pointer; transition: 0.2s; }
+        .k:hover { background: var(--accent); }
+
+        .gate-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 18px 30px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .gate-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+
+        .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .cert-card { background: #141416; border: 1px solid var(--border); padding: 25px; border-radius: 30px; cursor: pointer; }
+        .cert-empty {
+            width: 100%; height: 280px; background: #000; border: 1px dashed var(--border);
+            border-radius: 20px; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .cert-empty img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .cert-empty img[src]:not([src=""]) { display: block; }
+        .cert-empty img[src]:not([src=""]) + .cert-msg { display: none; }
+        .cert-card h4 { font-family: var(--font-head); font-size: 1.2rem; }
+
+        .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; padding: 100px 0; }
+        .social-links { display: flex; gap: 20px; margin-top: 40px; }
+        .soc-btn { 
+            width: 60px; height: 60px; border-radius: 50%; background: #1a1a1c;
+            border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+            color: var(--text); font-size: 1.2rem; text-decoration: none; transition: 0.3s;
+        }
+        .soc-btn:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-5px); }
+        
+        footer { padding: 60px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); font-size: 0.8rem; background: #0a0a0c; }
+
+        @media (max-width: 1024px) {
+            .hero-grid, .grid-2, .edu-item, .cert-grid, .contact-wrap { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 3.5rem; }
+            .container { padding: 0 30px; }
+            body { padding: 0; }
+            .floating-shell { border-radius: 0; border: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="scroll-btn" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <input type="file" id="up-p" hidden onchange="sync(this, 'p-img')">
+    <input type="file" id="up-c1" hidden onchange="sync(this, 'c1-img')">
+    <input type="file" id="up-c2" hidden onchange="sync(this, 'c2-img')">
+
+    <div class="floating-shell">
+        
+        <nav>
+            <div class="container nav-inner">
+                <a href="#" class="logo-link">J. WENCISLAO</a>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#certs">Certificates</a></li>
+                    <li><button class="theme-toggle" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> MODE</button></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="container">
+            
+            <section id="about" class="hero-grid">
+                <div class="hero-text">
+                    <span class="section-tag">// ARCHITECT_CORE_V6_FLOAT</span>
+                    <h1>JUSHUA D. <br>WENCISLAO</h1>
+                    <p>Sophomore BS Information Technology student at Colegio de San Francisco Javier. Specialist in logic-driven system design and floating UI architecture.</p>
+                    <div style="display: flex; gap: 20px;">
+                        <div class="float-card" style="background: #141416; padding: 20px; border-radius: 15px; border: 1px solid var(--border);">
+                            <span style="font-size: 0.7rem; color: var(--accent);">BORN</span>
+                            <div style="font-weight: 800;">April 7, 2006</div>
+                        </div>
+                        <div class="float-card" style="background: #141416; padding: 20px; border-radius: 15px; border: 1px solid var(--border);">
+                            <span style="font-size: 0.7rem; color: var(--accent);">LOCATION</span>
+                            <div style="font-weight: 800;">Rizal, ZDN, PH</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-stage float-card" onclick="document.getElementById('up-p').click()">
+                    <img id="p-img" src="">
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-plus"></i>
+                        <p style="font-size: 0.6rem; letter-spacing: 2px; font-weight: 800;">UPLOAD PROFILE</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="education">
+                <span class="section-tag">// ACADEMIC_CHRONOLOGY</span>
+                <h2 class="section-title">Educational Background</h2>
+                <div class="edu-ledger">
+                    <div class="edu-item float-card">
+                        <div class="year">2024 — Present</div>
+                        <div class="inst">
+                            <h3>BS Information Technology</h3>
+                            <p>Colegio de San Francisco Javier | Sophomore Year</p>
+                        </div>
+                    </div>
+                    <div class="edu-item float-card">
+                        <div class="year">2022 — 2024</div>
+                        <div class="inst">
+                            <h3>TVL - Information Technology (SHS)</h3>
+                            <p>Rizal National High School | Academic Graduate</p>
+                        </div>
+                    </div>
+                    <div class="edu-item float-card">
+                        <div class="year">2018 — 2022</div>
+                        <div class="inst">
+                            <h3>Secondary Education (JHS)</h3>
+                            <p>Rizal National High School</p>
+                        </div>
+                    </div>
+                    <div class="edu-item float-card">
+                        <div class="year">2012 — 2018</div>
+                        <div class="inst">
+                            <h3>Elementary Education</h3>
+                            <p>Rizal Central School | Honor Graduate</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects">
+                <span class="section-tag">// DEVELOPMENT_LABS</span>
+                <h2 class="section-title">Functional Logic</h2>
+                <div class="grid-2">
+                    <div class="project-card float-card" style="text-align: center; align-items: center;">
+                        <i class="fa-solid fa-code-branch fa-4x" style="color:var(--accent); margin-bottom: 20px;"></i>
+                        <h3>Official IT Portfolio</h3>
+                        <p style="color:var(--text-dim);">My personal production-ready web architectural showcase.</p>
+                        <a href="https://your-portfolio-link.com" target="_blank" class="gate-btn">ACCESS PORTFOLIO <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
+                    </div>
+
+                    <div class="project-card float-card" style="text-align: center; align-items: center;">
+                        <i class="fa-solid fa-database fa-4x" style="color:var(--accent); margin-bottom: 20px;"></i>
+                        <h3>SIS Portal System</h3>
+                        <p style="color:var(--text-dim);">Logic-based Student Information System for ledger management.</p>
+                        <a href="https://your-sis-link.com" target="_blank" class="gate-btn">OPEN PORTAL <i class="fa-solid fa-arrow-up-right-from-square" style="margin-left: 5px;"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card float-card" style="margin-top: 40px; width: 100%;">
+                    <h3>Arithmetic Processor (Active Tool)</h3>
+                    <div class="calc-box">
+                        <input type="text" id="calc-view" readonly placeholder="0">
+                        <div class="keys">
+                            <button onclick="ci('7')" class="k">7</button>
+                            <button onclick="ci('8')" class="k">8</button>
+                            <button onclick="ci('9')" class="k">9</button>
+                            <button onclick="ci('/')" class="k">/</button>
+                            <button onclick="ci('4')" class="k">4</button>
+                            <button onclick="ci('5')" class="k">5</button>
+                            <button onclick="ci('6')" class="k">6</button>
+                            <button onclick="ci('*')" class="k">*</button>
+                            <button onclick="cc()" class="k">C</button>
+                            <button onclick="cs()" class="k" style="background:var(--accent)">=</button>
+                            <button onclick="ci('0')" class="k">0</button>
+                            <button onclick="ci('+')" class="k">+</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="certs">
+                <span class="section-tag">// VALIDATED_CREDENTIALS</span>
+                <h2 class="section-title">Academic Certificates</h2>
+                <div class="cert-grid">
+                    <div class="cert-card float-card" onclick="document.getElementById('up-c1').click()">
+                        <div class="cert-empty">
+                            <img id="c1-img" src="">
+                            <div class="cert-msg" style="text-align: center;">
+                                <i class="fa-solid fa-award fa-3x" style="color:var(--accent); margin-bottom:10px;"></i>
+                                <p style="font-size: 0.6rem; color:var(--text-dim);">UPLOAD CERTIFICATE</p>
+                            </div>
+                        </div>
+                        <h4>CCS Honors Recognition</h4>
+                        <p style="color:var(--text-dim); font-size: 0.8rem; margin-top: 5px;">Colegio de San Francisco Javier</p>
+                    </div>
+                    <div class="cert-card float-card" onclick="document.getElementById('up-c2').click()">
+                        <div class="cert-empty">
+                            <img id="c2-img" src="">
+                            <div class="cert-msg" style="text-align: center;">
+                                <i class="fa-solid fa-users-gear fa-3x" style="color:var(--accent); margin-bottom:10px;"></i>
+                                <p style="font-size: 0.6rem; color:var(--text-dim);">UPLOAD CERTIFICATE</p>
+                            </div>
+                        </div>
+                        <h4>Leadership Enhancement Training</h4>
+                        <p style="color:var(--text-dim); font-size: 0.8rem; margin-top: 5px;">Professional Leadership Seminar</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" style="border-bottom: none;">
+                <div class="contact-wrap">
+                    <div>
+                        <span class="section-tag">// CONNECTION_GATEWAY</span>
+                        <h2 class="section-title">Stay Connected</h2>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/joushua.wencislao" target="_blank" class="soc-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://github.com/wencislaojushua-commits" target="_blank" class="soc-btn"><i class="fa-brands fa-github"></i></a>
+                            <a href="mailto:wencislaojushua@gmail.com" class="soc-btn"><i class="fa-solid fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="float-card" style="background: #141416; padding: 50px; border-radius: 40px; border: 1px solid var(--border);">
+                        <form onsubmit="event.preventDefault(); alert('Transmission Sent.');">
+                            <input type="text" placeholder="Identity" style="width:100%; padding:20px; background:#000; border:1px solid var(--border); border-radius:15px; color:#fff; margin-bottom: 20px;">
+                            <textarea placeholder="Your Message" style="width:100%; height:150px; padding:20px; background:#000; border:1px solid var(--border); border-radius:15px; color:#fff; margin-bottom: 25px;"></textarea>
+                            <button type="submit" style="width:100%; padding:20px; background:var(--accent); border:none; border-radius:15px; color:#fff; font-weight:800; cursor:pointer;">SEND TRANSMISSION</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2026 JUSHUA D. WENCISLAO — RIZAL, ZDN, PHILIPPINES</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+        }
+
+        window.onscroll = function() {
+            const btn = document.getElementById("scroll-btn");
+            if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+                btn.style.display = "flex";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        function sync(input, id) {
+            const file = input.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById(id).src = e.target.result;
+                    localStorage.setItem(id, e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        window.onload = () => {
+            ['p-img', 'c1-img', 'c2-img'].forEach(k => {
+                const s = localStorage.getItem(k);
+                if(s) document.getElementById(k).src = s;
+            });
+            if(localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+        };
+
+        const v = document.getElementById('calc-view');
+        function ci(x) { v.value += x; }
+        function cc() { v.value = ""; }
+        function cs() { try { v.value = eval(v.value); } catch { v.value = "ERR"; } }
+    </script>
+</body>
+</html>
